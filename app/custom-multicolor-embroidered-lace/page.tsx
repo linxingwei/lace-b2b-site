@@ -89,7 +89,7 @@ export default function MulticolorEmbroideredLacePage() {
           <h3 className="text-xl font-semibold">Step {index+1} — {title}</h3>
           <p className="mt-3 leading-7 text-neutral-700">{body}</p>
           {(index===3 || index===4) && <figure className="mt-5">
-            <video controls muted loop playsInline preload="metadata" className="block h-auto w-full rounded-xl" aria-label={index===3?"Finished sample inspection":"Embroidery production"} src={index===3?"/videos/custom-process-sample.mp4":"/videos/custom-process-production.mp4"} />
+            <video controls muted loop playsInline preload="metadata" poster={index===3?"/videos/custom-process-sample-poster.jpg":"/videos/custom-process-production-poster.jpg"} className="block h-auto w-full rounded-xl" aria-label={index===3?"Finished sample inspection":"Embroidery production"} src={index===3?"/videos/custom-process-sample.mp4":"/videos/custom-process-production.mp4"} />
             <figcaption className="mt-2 text-sm text-neutral-600">{index===3?"A finished sample — measured, checked by hand, and sent to you for approval.":"Your approved design, being embroidered."}</figcaption>
           </figure>}
         </li>)}
