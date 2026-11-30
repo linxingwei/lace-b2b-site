@@ -20,7 +20,40 @@ export const metadata: Metadata = {
   openGraph: { title: "Custom Multicolor Embroidered Lace Trim | VELORACE LACE", description: "Custom multicolor embroidery development for fashion trims, hair bows, childrenswear, seasonal collections and garment accessories.", url: path, type: "website", images: [{ url: concepts[0][0], alt: concepts[0][2] }] },
 };
 
+const customSteps = [
+  [
+    "Send your reference",
+    "Send us a picture, artwork or sketch of what you want — a photo, a screenshot or a drawing. Tell us your colors, the width you need, a rough quantity, and what it's for — hair bows, bridal, dancewear or anything else. No artwork file? A clear photo is enough to start."
+  ],
+  [
+    "We design a mockup",
+    "Our design team turns your reference into a preliminary design mockup, showing how your lace will look — colors, motifs and layout included. We also check the design can be embroidered as drawn, so the mockup is something we can actually make."
+  ],
+  [
+    "You review, we revise",
+    "We send the mockup to you for confirmation. Want a change — a different color, a word moved, a motif swapped? We revise it right away, and keep revising until the design is exactly what you want. Nothing moves forward until you approve the final design."
+  ],
+  [
+    "Physical sample",
+    "Once the design is approved, we make a physical sample and send it to you, so you can check the real colors, texture and stitching before bulk production. If the sample needs a change, we adjust it and send a revised sample — we don't move to production until you're happy with the real thing."
+  ],
+  [
+    "Order and production",
+    "Once you confirm the sample is right, confirm your order and we schedule production. Your approved design is saved, so reordering the same design later is easy."
+  ],
+  [
+    "Final check and shipping",
+    "When production is finished, we send you photos or a video of the finished products for your confirmation, and run a quality check. Once you confirm everything is right and share your shipping address, we ship your order."
+  ]
+] as const;
+
 const faqs = [
+  ["I only have a photo, not an artwork file. Can you still design it?","Yes. Send us a clear photo — of a lace trim, a bow, a garment or a drawing — and tell us what to keep and what to change. Our design team works from your photo."],
+  ["How many revisions can I ask for?","Tell us what to change and we revise it right away. We keep revising until you approve the final design — no production starts before your approval."],
+  ["Can you design from a photo of a finished product?","Yes. Send a photo of the lace, bow or garment you like, and tell us what to keep or change. We design a mockup from it for your confirmation."],
+  ["How do I know the finished products are right before shipping?","When production is finished, we send you photos or a video of the finished products and run a quality check. We ship only after you confirm everything is right and share your shipping address."],
+  ["Can I get the same design in different colors?","Yes. Tell us the color combinations you want — the same design can be made in different colorways. Send the colors with your reference."],
+
   ["Can you develop lace with several thread colors in one design?", "Yes. Send the target color palette or reference image. The practical thread-color count, stitch plan and construction are reviewed during development before a physical sample is approved."],
   ["Can you make a custom embroidered motif from my picture or artwork?", "Send the artwork, reference photo or concept together with the intended application. We review motif scale, repeat, base material, edge construction and embroidery feasibility before sampling."],
   ["What information is useful for a multicolor lace quotation?", "Send the reference image, desired colors, finished width, estimated quantity, application and delivery country. If you have Pantone references or a physical swatch, include them for color discussion."],
@@ -48,7 +81,23 @@ export default function MulticolorEmbroideredLacePage() {
 
     <ProductSpecifications variant="multicolor" whatsapp={whatsapp} />
 
-    <section className="mt-16 rounded-2xl bg-neutral-100 p-7 md:p-10"><p className="text-sm font-semibold uppercase tracking-wider">Procurement workflow</p><h2 className="mt-2 text-3xl font-semibold">From buyer artwork to approved embroidered lace sample</h2><p className="mt-4 max-w-4xl leading-7 text-neutral-700">A custom lace project is easier to quote and repeat when the artwork, embroidery construction and physical approval reference are treated as separate steps. The exact digitising, sampling, MOQ, price and lead time are confirmed for the selected design rather than assumed in advance.</p><div role="list" aria-label="Five-step procurement workflow" className="mt-7 grid gap-5 md:grid-cols-5"><div role="listitem"><strong>1. Send artwork</strong><p className="mt-2 text-neutral-700">Reference image, vector artwork or product photo plus intended application.</p></div><div role="listitem"><strong>2. Plan colors & construction</strong><p className="mt-2 text-neutral-700">Review thread palette, base, width, motif scale, repeat and edge direction.</p></div><div role="listitem"><strong>3. Digitising review</strong><p className="mt-2 text-neutral-700">Translate the approved motif direction into a practical embroidery route and confirm the sample scope.</p></div><div role="listitem"><strong>4. Strike-off / sample</strong><p className="mt-2 text-neutral-700">Produce a physical development sample to check color balance, stitch definition, scale and hand feel.</p></div><div role="listitem"><strong>5. Approve for bulk</strong><p className="mt-2 text-neutral-700">Confirm the written specification and physical reference before bulk production terms are finalized.</p></div></div></section>
+    <section id="how-custom-lace-works" className="mt-16 rounded-2xl bg-neutral-100 p-7 md:p-10">
+      <h2 className="text-3xl font-semibold">How Custom Lace Works</h2>
+      <p className="mt-4 max-w-4xl leading-7 text-neutral-700">Every custom design starts with your idea. Send us a picture, and we turn it into lace — with a design mockup, a physical sample and finished-product photos for you to approve at every step, before anything ships.</p>
+      <ol className="mt-7 grid gap-5 md:grid-cols-2">
+        {customSteps.map(([title,body],index) => <li key={title} className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-5">
+          <h3 className="text-xl font-semibold">Step {index+1} — {title}</h3>
+          <p className="mt-3 leading-7 text-neutral-700">{body}</p>
+          {(index===3 || index===4) && <figure className="mt-5">
+            <video controls muted loop playsInline preload="metadata" className="block h-auto w-full rounded-xl" aria-label={index===3?"Finished sample inspection":"Embroidery production"} src={index===3?"/videos/custom-process-sample.mp4":"/videos/custom-process-production.mp4"} />
+            <figcaption className="mt-2 text-sm text-neutral-600">{index===3?"A finished sample — measured, checked by hand, and sent to you for approval.":"Your approved design, being embroidered."}</figcaption>
+          </figure>}
+        </li>)}
+      </ol>
+      <p className="mt-7 leading-7">Ready to start? Send your reference to us on <a className="font-semibold underline" href={whatsapp}>WhatsApp +86 157 6795 6637</a> or through the <Link className="font-semibold underline" href="/contact">contact form</Link>, and we&apos;ll design a mockup for you.</p>
+      <h3 className="mt-7 text-xl font-semibold">What you need to start</h3>
+      <ul className="mt-3 list-disc space-y-2 pl-6"><li>A reference picture, artwork or sketch</li><li>Colors you want</li><li>Width</li><li>Rough quantity</li></ul>
+    </section>
 
     <section className="mt-16"><h2 className="text-3xl font-semibold">What to send for a faster sourcing discussion</h2><div className="mt-6 grid gap-4 md:grid-cols-2"><article className="rounded-2xl border border-neutral-200 p-6"><h3 className="text-xl font-semibold">Design information</h3><p className="mt-3 leading-7 text-neutral-700">Reference image or artwork, target colors, approximate finished width, motif size or desired visual scale, repeat preference, base material and edge direction.</p></article><article className="rounded-2xl border border-neutral-200 p-6"><h3 className="text-xl font-semibold">Commercial information</h3><p className="mt-3 leading-7 text-neutral-700">Intended application, estimated quantity, sample requirement, destination country and target delivery window. MOQ, price and production timing should be confirmed for the selected construction rather than assumed from another design.</p></article></div></section>
 
