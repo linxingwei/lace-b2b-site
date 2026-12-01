@@ -107,6 +107,7 @@ export default function BeadedPatchesPage() {
                   <dt className="font-semibold">Weight</dt><dd>{product.weight}</dd>
                 </dl>
                 <p className="mt-4 flex-1 text-sm leading-7 text-neutral-700">{product.description}</p>
+                {product.number === 19 && <Link href="/products/evil-eye-beaded-patch" className="mt-4 font-semibold underline underline-offset-4">Evil Eye Beaded Patch</Link>}
                 <Link href="/contact" className="mt-5 block rounded-full bg-neutral-900 px-4 py-3 text-center text-sm font-semibold text-white">Request samples &amp; quote</Link>
               </div>
             </article>
