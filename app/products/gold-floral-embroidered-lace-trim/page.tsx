@@ -14,7 +14,7 @@ const images = [
 const baseMetadata = createPageMetadata(productName, description, path, "/products/embroidered-lace/embroidered-lace-gold-floral.webp");
 export const metadata = {
   ...baseMetadata,
-  title: "Gold Floral Embroidered Lace Trim | VELORACE LACE",
+  title: "Gold Floral Embroidered Lace Trim",
   openGraph: { ...baseMetadata.openGraph, title: "Gold Floral Embroidered Lace Trim | VELORACE LACE" },
   twitter: { ...baseMetadata.twitter, title: "Gold Floral Embroidered Lace Trim | VELORACE LACE" },
 };
