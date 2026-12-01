@@ -10,7 +10,13 @@ const images = [
   ["/products/3d-rose-applique/26-pink-beaded-mermaid-fishtail.webp", "pink beaded mermaid fishtail applique"],
 ] as const;
 
-export const metadata = createPageMetadata(productName, description, path, "/products/3d-rose-applique/25-pink-gold-beaded-floral-pair.webp");
+const baseMetadata = createPageMetadata(productName, description, path, "/products/3d-rose-applique/25-pink-gold-beaded-floral-pair.webp");
+export const metadata = {
+  ...baseMetadata,
+  title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE",
+  openGraph: { ...baseMetadata.openGraph, title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE" },
+  twitter: { ...baseMetadata.twitter, title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE" },
+};
 
 export default function ProductPage() {
   const url = absoluteUrl(path);
