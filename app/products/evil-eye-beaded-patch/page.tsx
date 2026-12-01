@@ -15,7 +15,7 @@ const images = [
 const baseMetadata = createPageMetadata(productName, description, path, "/products/beaded-patches/19.jpg");
 export const metadata = {
   ...baseMetadata,
-  title: "Evil Eye Beaded Patch | VELORACE LACE",
+  title: "Evil Eye Beaded Patch",
   openGraph: { ...baseMetadata.openGraph, title: "Evil Eye Beaded Patch | VELORACE LACE" },
   twitter: { ...baseMetadata.twitter, title: "Evil Eye Beaded Patch | VELORACE LACE" },
 };
