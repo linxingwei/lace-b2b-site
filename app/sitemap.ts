@@ -10,6 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const categoryRoutes = categories.map((category) => ({ url: `${base}/${category.slug}`, lastModified: category.slug === "lace-trim" ? new Date("2026-09-30") : category.slug === "embroidery-lace" ? new Date("2026-11-13") : category.slug === "3d-flower-applique" ? new Date("2026-09-04") : undefined, changeFrequency: "monthly" as const, priority: 0.8 }));
   const articleRoutes = articles.map((article) => ({ url: `${base}/blog/${article.slug}`, lastModified: new Date(article.modifiedDate ?? article.date), changeFrequency: "monthly" as const, priority: 0.7 }));
   const productRoutes = [
+    { url: `${base}/products/gold-floral-embroidered-lace-trim`, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${base}/products/pink-3d-beaded-floral-applique`, changeFrequency: "monthly" as const, priority: 0.8 },
+    { url: `${base}/products/evil-eye-beaded-patch`, changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${base}/products/butterfly-floral-embroidered-trim`, lastModified: new Date("2026-07-13"), changeFrequency: "monthly" as const, priority: 0.8 },
     { url: `${base}/custom-embroidered-lace-trim`, lastModified: new Date("2026-09-19"), changeFrequency: "monthly" as const, priority: 0.65 },
     { url: `${base}/bridal-lace/embroidered-tulle`, lastModified: new Date("2026-09-15"), changeFrequency: "monthly" as const, priority: 0.9 },
