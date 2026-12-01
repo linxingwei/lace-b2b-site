@@ -11,7 +11,13 @@ const images = [
   ["/products/embroidered-lace/embroidered-lace-aqua-floral.webp", "aqua floral embroidered lace trim color reference"],
 ] as const;
 
-export const metadata = createPageMetadata(productName, description, path, "/products/embroidered-lace/embroidered-lace-gold-floral.webp");
+const baseMetadata = createPageMetadata(productName, description, path, "/products/embroidered-lace/embroidered-lace-gold-floral.webp");
+export const metadata = {
+  ...baseMetadata,
+  title: "Gold Floral Embroidered Lace Trim | VELORACE LACE",
+  openGraph: { ...baseMetadata.openGraph, title: "Gold Floral Embroidered Lace Trim | VELORACE LACE" },
+  twitter: { ...baseMetadata.twitter, title: "Gold Floral Embroidered Lace Trim | VELORACE LACE" },
+};
 
 export default function ProductPage() {
   const url = absoluteUrl(path);
