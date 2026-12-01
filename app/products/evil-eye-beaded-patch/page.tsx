@@ -12,7 +12,13 @@ const images = [
   ["/products/beaded-patches/18.jpg", "black Hamsa patch with evil eye"],
 ] as const;
 
-export const metadata = createPageMetadata(productName, description, path, "/products/beaded-patches/19.jpg");
+const baseMetadata = createPageMetadata(productName, description, path, "/products/beaded-patches/19.jpg");
+export const metadata = {
+  ...baseMetadata,
+  title: "Evil Eye Beaded Patch | VELORACE LACE",
+  openGraph: { ...baseMetadata.openGraph, title: "Evil Eye Beaded Patch | VELORACE LACE" },
+  twitter: { ...baseMetadata.twitter, title: "Evil Eye Beaded Patch | VELORACE LACE" },
+};
 
 export default function ProductPage() {
   const url = absoluteUrl(path);
