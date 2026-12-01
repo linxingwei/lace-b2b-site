@@ -13,7 +13,7 @@ const images = [
 const baseMetadata = createPageMetadata(productName, description, path, "/products/3d-rose-applique/25-pink-gold-beaded-floral-pair.webp");
 export const metadata = {
   ...baseMetadata,
-  title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE",
+  title: "Pink 3D Beaded Floral Lace Applique",
   openGraph: { ...baseMetadata.openGraph, title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE" },
   twitter: { ...baseMetadata.twitter, title: "Pink 3D Beaded Floral Lace Applique | VELORACE LACE" },
 };
