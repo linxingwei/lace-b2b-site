@@ -46,7 +46,7 @@ export default function Page() {
           ["/products/embroidered-lace/embroidered-lace-scallop.webp", "Scalloped Embroidered Lace", "An edge-focused embroidery reference for buyers reviewing scallop direction, border treatment and finished application."],
         ].map(([src, title, text]) => <article key={src} className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
           <Image src={src} alt={`${title.toLowerCase()} lace product reference for B2B sourcing`} width={900} height={900} sizes="(max-width: 768px) 100vw, 33vw" />
-          <div className="p-5"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-neutral-700">{text}</p><p className="mt-3 text-xs leading-5 text-neutral-500">Confirm base, width, repeat, colors, quantity and sample requirements for your project.</p></div>
+          <div className="p-5"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-neutral-700">{text}</p><p className="mt-3 text-xs leading-5 text-neutral-500">Confirm base, width, repeat, colors, quantity and sample requirements for your project.</p>{src === "/products/embroidered-lace/embroidered-lace-gold-floral.webp" && <p className="mt-4"><Link className="font-semibold underline underline-offset-4" href="/products/gold-floral-embroidered-lace-trim">Gold Floral Embroidered Lace Trim</Link></p>}</div>
         </article>)}
       </div>
     </section>
