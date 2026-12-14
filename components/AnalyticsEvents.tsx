@@ -8,6 +8,7 @@ function linkText(anchor: HTMLAnchorElement) {
 }
 
 function productCategory(pathname: string) {
+  if (pathname.startsWith("/beaded-patches")) return "Beaded Patches";
   if (pathname.startsWith("/hair-bow-lace")) return "Hair Bow Lace";
   if (pathname.startsWith("/custom-multicolor-embroidered-lace")) return "Custom Multicolor Lace";
   if (pathname.startsWith("/3d-flower-applique")) return "3D Flower Lace Applique";
@@ -42,7 +43,7 @@ export default function AnalyticsEvents() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
 
       const href = anchor.href;
-      const common = { link_url: href, link_text: linkText(anchor), page_path: window.location.pathname };
+      const common = { link_url: /wa\.me|whatsapp/i.test(href) ? href.split(/[?#]/)[0] : href, link_text: linkText(anchor), page_path: window.location.pathname };
       if (/wa\.me|whatsapp/i.test(href)) {
         const lead = {
           ...common,
