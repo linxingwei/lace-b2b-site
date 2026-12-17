@@ -36,6 +36,21 @@ export default function CustomDesignPage() {
         </div>
       </section>
 
+      <section className="custom-design-context" aria-labelledby="reference-development-title">
+        <div><p className="eyebrow"><span /> From reference to sample</p><h2 id="reference-development-title">Can a supplier develop custom embroidery from a photo?</h2></div>
+        <div>
+          <p>VELORACE LACE reviews reference-led development requests for embroidered lace trims, floral appliques and decorative accessories. A photograph or sketch is a useful starting point, even when production artwork is not yet available. The design must be assessed before a sample or bulk order can be quoted.</p>
+          <h3>What should a buyer send?</h3>
+          <p>Include a clear front view, a close-up of the embroidery, a ruler or target dimensions, the intended garment or accessory, base fabric, color requirements, decoration preferences, trial quantity and destination. For a repeating trim, include the desired width and repeat length; for a single applique, specify the motif dimensions and placement.</p>
+          <h3>How is the reference converted into a sample?</h3>
+          <p>First review the motif, base material, stitch construction and feasibility. Agree on the design direction, artwork or digitizing requirements, sampling scope and quotation before proceeding. Confirm the physical sample for color, size, appearance and construction before bulk production. Exact reproduction from photographs alone cannot be guaranteed.</p>
+          <h3>Can I request a small development order?</h3>
+          <p>Send the desired sample and trial quantities. Minimum order quantity, development charges and timing depend on the construction and materials; confirm them for the specific design rather than assuming a universal minimum.</p>
+          <p>Explore <a href="/embroidery-lace">embroidered lace</a>, <a href="/3d-flower-applique">floral appliques</a> and <a href="/lace-trim-by-the-yard-trial">trial-order lace trims</a> to compare available development routes.</p>
+          <a className="button button-dark" href="/contact">Send your reference and development brief <ArrowRight size={17} /></a>
+        </div>
+      </section>
+
       <section className="custom-design-context" aria-labelledby="multicolor-design-title">
         <div><p className="eyebrow"><span /> Core capability</p><h2 id="multicolor-design-title">Need several embroidery colors in one lace design?</h2></div>
         <div>
