@@ -1,7 +1,7 @@
 import ProductSpecifications from "@/components/ProductSpecifications";
-import { HairBowBreadcrumb, HairBowCards, HairBowCTA, HairBowFAQ } from "@/components/HairBowLace";
-import { conceptNotice, hairBowPath, orderingAnswer } from "@/lib/hair-bow-lace";
-import { createPageMetadata } from "@/lib/seo";
+import { HairBowBreadcrumb, HairBowCards, HairBowCTA, HairBowFAQ, HairBowQuoteLink } from "@/components/HairBowLace";
+import { conceptNotice, hairBowDesigns, hairBowPath, hairBowUrl, orderingAnswer } from "@/lib/hair-bow-lace";
+import { absoluteUrl, createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata(
   "Custom Multicolor Hair Bow Lace Trim | US Boutique Supply",
@@ -15,8 +15,10 @@ const faq = [
   { q: "Is this 1.5 inch lace ribbon?", a: "Approximately 1.5 inches (38.1 mm) is the requested development target. The final width, mesh, scalloped edge, repeat and fit on your ribbon are confirmed through sample review." },
   { q: "What can be customized?", a: "Share your thread colors, motif scale, repeat spacing, mesh base, edge finish and desired width. VELORACE LACE reviews feasibility for your boutique hair bow supplies program before confirming the sample specification." },
   { q: "Can you develop princess-gown embroidery from a reference image?", a: "Yes. A princess-gown or similar multicolor motif can be reviewed from a buyer reference image. For a hair-bow project, confirm the intended width, white or colored mesh/tulle base, thread-color direction and scalloped or decorative edge during sample development before bulk terms are finalized." },
-  { q: "Can I compare pricing at different yard quantities?", a: "Yes. Buyers can request quotation review at planned quantities such as 100, 250, 500 and 1,000 yards. Final MOQ and unit pricing depend on the approved design, width, base, embroidery construction and production requirements, so they are confirmed after project review rather than assumed on the website." },
+  { q: "Can I compare pricing at different yard quantities?", a: "Yes. Buyers can request quotation review at planned quantities such as 50, 100, 200, 250, 500 and 1,000 yards. Final MOQ and unit pricing depend on the approved design, width, base, embroidery construction and production requirements, so they are confirmed after project review rather than assumed on the website." },
   { q: "Can I develop Christmas, Halloween or school-themed lace?", a: "Yes. Seasonal motif directions can be reviewed from buyer artwork or references. The palette, motif scale, repeat and width should be developed around the finished hair bow or accessory before sampling." },
+  { q: "Can my boutique develop its own motif or exclusive colorway?", a: "Send your original artwork or a reference you are authorized to use. We can review motif, color, width and repeat options; any exclusivity, artwork rights and commercial terms must be agreed in writing before development." },
+  { q: "How do I identify a specific design when requesting a quote?", a: "Each concept has a reference code from HB-01 to HB-12. Open the design page and use its WhatsApp or online quotation link to carry the code and name into your inquiry." },
   { q: "Are these finished products or real factory photos?", a: conceptNotice },
   { q: "How do I request a sample or place an order?", a: orderingAnswer + " Sample scope is agreed before development; a bulk order follows approval of the physical sample and written specification." },
   { q: "Who is this collection designed for in the United States?", a: "The collection is intended for US boutique hair bow brands, hair accessory designers, bow makers and wholesale bow supply buyers developing seasonal or evergreen collections. It is supplied as custom lace trim rather than finished retail hair bows." },
@@ -31,7 +33,7 @@ export default function HairBowCollection() {
       <p className="bow-lead">Narrow embroidered tulle trim · 12 motif-led design concepts</p>
       <p>Decorative multicolor tulle lace overlays developed for children&apos;s boutique hair bows and hair accessories in the United States. Choose a motif direction and develop a custom lace ribbon around your backing ribbon, bow shape, seasonal theme and brand colors.</p>
       <HairBowCTA placement="hair_bow_collection_hero" />
-      <p className="mt-4"><a className="button button-dark" href="/contact">Request quote by online form</a></p>
+      <HairBowQuoteLink />
       <p className="bow-notice">{conceptNotice}</p>
     </section>
     <section className="bow-guide">
@@ -44,11 +46,11 @@ export default function HairBowCollection() {
       <p className="eyebrow">Reference-image development</p>
       <h2>Develop princess-gown and multicolor lace trim for hair bows</h2>
       <p>If your reference shows multicolor princess dresses or other character-led motifs on white mesh or tulle, send the image for development review. We can discuss the motif scale, thread-color direction, white decorative or scalloped embroidery, finished width and how the repeat should sit on the completed bow.</p>
-      <p>For a useful quotation, send your target width in inches, preferred colors, approximate order quantity in yards and delivery ZIP code. Buyers planning 100, 250, 500 or 1,000 yards can request quantity-based quotation review after the design and construction are defined.</p>
+      <p>For a useful quotation, send your target width in inches, preferred colors, approximate order quantity in yards and delivery ZIP code. Buyers planning 50, 100, 200, 250, 500 or 1,000 yards can request quantity-based quotation review after the design and construction are defined.</p>
       <p>A physical sample can be developed before bulk production so you can review the mesh/tulle, embroidery definition, color balance, scalloped edge and finished-bow fit.</p>
       <HairBowCTA placement="hair_bow_princess_reference_section" />
     </section>
-    <section id="designs"><h2>Choose your hair bow lace design</h2><HairBowCards /></section>
+    <section id="designs"><h2>Choose your hair bow lace design</h2><p>Use the HB reference code when requesting a sample or a quotation. Select a design to see its development details and dedicated inquiry links.</p><HairBowCards /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "VELORACE LACE hair bow lace design concepts", numberOfItems: hairBowDesigns.length, itemListElement: hairBowDesigns.map((design, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Thing", name: design.name, identifier: design.referenceId, url: absoluteUrl(hairBowUrl(design)) } })) }) }} /></section>
     <section className="bow-guide">
       <h2>Build a seasonal bow collection from custom embroidery</h2>
       <p>For holiday launches, develop the trim as a collection rather than as isolated motifs. A coordinated palette can connect Christmas, Halloween, back-to-school and Valentine&apos;s designs while each repeat remains recognizable on the finished bow.</p>
@@ -68,6 +70,6 @@ export default function HairBowCollection() {
       <p>For a playful motif option, review the <a href="/hair-bow-lace/bunny-bow-heart-embroidered-lace-trim">bunny, bow and heart embroidered lace trim concept</a>. Explore our <a href="/custom-multicolor-embroidered-lace">multicolor embroidered lace development</a>, <a href="/seasonal-embroidered-lace-trim">seasonal embroidery development</a>, <a href="/custom-embroidered-lace-trim">custom embroidered lace trim development</a>, <a href="/kids-lace-trim">kids lace trims</a> and <a href="/custom-design">custom design process</a>.</p>
     </section>
     <HairBowFAQ items={faq} />
-    <section className="bow-inquiry"><h2>Develop your next US boutique bow collection</h2><p>Send the design names, requested colors, width in inches, length in yards and US delivery ZIP code.</p><HairBowCTA placement="hair_bow_collection_bottom" /><p className="mt-4"><a className="button button-dark" href="/contact">Request quote by online form</a></p></section>
+    <section className="bow-inquiry"><h2>Develop your next US boutique bow collection</h2><p>Send the HB reference codes or design names, requested colors, width in inches, length in yards and US delivery ZIP code.</p><HairBowCTA placement="hair_bow_collection_bottom" /><HairBowQuoteLink /></section>
   </main>;
 }
