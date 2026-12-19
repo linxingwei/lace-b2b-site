@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, Factory, Palette, Send, Truck } from "lucide-react";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { mediaUrl } from "@/lib/media";
 import { createPageMetadata } from "@/lib/seo";
 
@@ -18,9 +19,9 @@ export default function CustomDesignPage() {
           <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Custom Design</span></nav>
           <p className="eyebrow"><span /> OEM and custom embroidery development</p>
           <h1>Custom multicolor lace development<br /><em>from artwork to sample.</em></h1>
-          <p>Send a sketch, reference image, tech pack or physical sample. We can review multicolor embroidery direction together with motif size, thread colors, repeat spacing, width, mesh base, edge construction and embellishment requirements before sampling.</p>
-          <p>Start with our <a href="/custom-multicolor-embroidered-lace">custom multicolor embroidered lace</a> trim specifications and sampling route.</p>
-          <a className="button button-dark" href="/custom-multicolor-embroidered-lace">Develop multicolor embroidered lace <ArrowRight size={17} /></a>
+          <p>VELORACE LACE is a B2B custom embroidery and decorative accessories supplier and development partner in Guangzhou, China. Send your sketch, reference photo, tech pack or physical sample. We review embroidery construction, motif size, thread colors, repeat, width, base material and embellishment requirements before sampling.</p>
+          <p>For a product-specific brief, explore <a href="/custom-multicolor-embroidered-lace">multicolor embroidered lace trim</a>, <a href="/3d-flower-applique">3D flower appliques</a> or <a href="/beaded-patches">beaded decorative patches</a>.</p>
+          <a className="button button-dark" href="/contact">Request custom design review <ArrowRight size={17} /></a>
         </div>
         <div className="inner-hero-image"><Image src={mediaUrl("pastel-collection.jpg")} alt="Multicolor custom embroidered lace and floral applique development references" width={1200} height={1200} priority sizes="(max-width: 900px) 100vw, 50vw" /></div>
       </section>
@@ -44,10 +45,13 @@ export default function CustomDesignPage() {
           <p>Include a clear front view, a close-up of the embroidery, a ruler or target dimensions, the intended garment or accessory, base fabric, color requirements, decoration preferences, trial quantity and destination. For a repeating trim, include the desired width and repeat length; for a single applique, specify the motif dimensions and placement.</p>
           <h3>How is the reference converted into a sample?</h3>
           <p>First review the motif, base material, stitch construction and feasibility. Agree on the design direction, artwork or digitizing requirements, sampling scope and quotation before proceeding. Confirm the physical sample for color, size, appearance and construction before bulk production. Exact reproduction from photographs alone cannot be guaranteed.</p>
+          <h3>Can I reproduce vintage lace or develop an original motif?</h3>
+          <p>Send the clearest available photographs and any dimensions, and tell us which design features must be retained. For original or exclusive motifs, share artwork you own or have permission to use. Exact reproduction, artwork rights and any exclusivity must be agreed for the project before development; a photo alone does not establish a production-ready pattern.</p>
           <h3>Can I request a small development order?</h3>
           <p>Send the desired sample and trial quantities. Minimum order quantity, development charges and timing depend on the construction and materials; confirm them for the specific design rather than assuming a universal minimum.</p>
-          <p>Explore <a href="/embroidery-lace">embroidered lace</a>, <a href="/3d-flower-applique">floral appliques</a> and <a href="/lace-trim-by-the-yard-trial">trial-order lace trims</a> to compare available development routes.</p>
-          <a className="button button-dark" href="/contact">Send your reference and development brief <ArrowRight size={17} /></a>
+          <p>Explore <a href="/embroidery-lace">embroidered lace</a>, <a href="/3d-flower-applique">floral appliques</a>, <a href="/beaded-patches">beaded decorative patches</a> and <a href="/lace-trim-by-the-yard-trial">trial-order lace trims</a> to compare available development routes.</p>
+          <WhatsAppLink className="button button-whatsapp" productCategory="Custom Design" placement="custom_design_reference" message={"Hello VELORACE LACE, I would like to discuss a custom embroidery or decorative accessory project.\n\nI can send my reference image or artwork.\nIntended product/application: __\nSize or width: __\nColors and base material: __\nSample/trial quantity: __\nDelivery country or postcode: __\nPlease review feasibility, artwork/digitizing, sampling and quotation requirements."}>Send reference image on WhatsApp</WhatsAppLink>
+          <p><a href="/contact">Prefer an online form? Send your project details here.</a></p>
         </div>
       </section>
 
