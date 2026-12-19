@@ -22,6 +22,7 @@ export default function Page() {
         <p className="text-sm font-semibold uppercase tracking-wider">B2B custom development</p>
         <h2 className="mt-3 text-3xl font-semibold">From embroidery reference to approved lace sample</h2>
         <p className="mt-4 max-w-4xl leading-7 text-neutral-700">Start with the garment or accessory you want to make. Send us a lace photo or artwork. We will review the embroidery, colors, base fabric, width and pattern repeat. We then discuss sampling before confirming bulk order terms.</p>
+        <p className="mt-4 leading-7"><Link className="font-semibold underline" href="/custom-design">See the custom embroidery reference-to-sample development process</Link> for artwork, trial quantity and sampling requirements.</p>
         <div className="mt-7 grid gap-4 md:grid-cols-4">
           {steps.map(([title, body]) => <article key={title} className="rounded-2xl border border-neutral-200 bg-white p-5"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-neutral-700">{body}</p></article>)}
         </div>

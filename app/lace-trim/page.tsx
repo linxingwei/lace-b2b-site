@@ -52,6 +52,7 @@ export default function Page() {
           <Link className="font-semibold underline" href="/custom-multicolor-embroidered-lace">Custom Multicolor Lace</Link>
           <Link className="font-semibold underline" href="/bridal-lace">Bridal Lace</Link>
           <Link className="font-semibold underline" href="/hair-bow-lace">Hair Bow Lace</Link>
+          <Link className="font-semibold underline" href="/custom-design">Custom lace development from a reference</Link>
           <Link className="font-semibold underline" href="/contact">Send an RFQ</Link>
         </div>
       </div>
