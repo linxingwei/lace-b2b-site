@@ -13,6 +13,39 @@ export const metadata = createPageMetadata(
   "/images/about/about-hero.webp",
 );
 
+const homeOrganization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.veloracelace.com/#organization",
+  name: "VELORACE LACE",
+  url: "https://www.veloracelace.com",
+  description: "VELORACE LACE is a Guangzhou, China based supplier of custom embroidered lace and lace trim for B2B buyers, including hair bow and children's boutique brands, bridal designers and veil makers, fashion brands and apparel manufacturers, and lace and fabric wholesalers. Core categories: multicolor custom embroidered lace trim, hair bow lace, bridal lace, 3D flower appliques and beaded patches. Custom development starts from a reference image, artwork, tech pack or physical sample; a design mockup is confirmed before sampling, and bulk production starts only after the buyer approves a physical sample.",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Guangzhou",
+    addressCountry: "CN"
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+86 157 6795 6637",
+    contactType: "sales",
+    availableLanguage: ["en", "zh"]
+  },
+  knowsAbout: [
+    "custom embroidered lace trim",
+    "multicolor embroidered lace",
+    "hair bow lace",
+    "bridal lace",
+    "3D flower appliques",
+    "beaded patches",
+    "lace wholesale"
+  ],
+  sameAs: [
+    "https://www.instagram.com/trimlace_supplier/",
+    "https://www.facebook.com/profile.php?id=61597376076086"
+  ]
+};
+
 const trust = [["Multicolor", "Several thread colors in one embroidered design"],["Custom", "Motif, color, width and repeat development"],["Flexible", "MOQ reviewed by design and process"],["Worldwide", "Export packing and shipping support"]] as const;
 const homeWhatsAppMessage = "Hello VELORACE LACE, I need custom embroidered lace. I can send my reference image, preferred colors and approximate quantity. Please help me check the sample and quotation options.";
 const trends = [
@@ -42,6 +75,7 @@ const advantages = [
 ];
 
 export default function Home() { return <main>
+<script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeOrganization).replace(/</g, "\\u003c") }} />
 <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can one design use several colors?","acceptedAnswer":{"@type":"Answer","text":"Yes. Send the desired palette or reference. The practical thread-color count and stitch plan are reviewed during development."}},{"@type":"Question","name":"Can you develop from my picture?","acceptedAnswer":{"@type":"Answer","text":"Send artwork, a product photo or concept together with the target application, width and approximate motif size."}},{"@type":"Question","name":"What is the MOQ?","acceptedAnswer":{"@type":"Answer","text":"MOQ varies by design, construction and production method. We confirm it after reviewing the actual project rather than publishing an unsupported generic number."}},{"@type":"Question","name":"Can I approve a sample first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Sampling is recommended for custom multicolor designs so color balance, stitch definition, scale and hand feel can be checked before bulk."}},{"@type":"Question","name":"Are you a wholesale lace supplier?","acceptedAnswer":{"@type":"Answer","text":"Yes. VELORACE LACE is a wholesale lace supplier for embroidered lace and lace trim, serving fashion brands, garment buyers, childrenswear, bridal and accessories buyers worldwide. We develop custom designs from artwork or reference images."}},{"@type":"Question","name":"What is the minimum order quantity for wholesale lace?","acceptedAnswer":{"@type":"Answer","text":"The minimum order quantity is reviewed by design and process — send your reference image, preferred colors and approximate quantity, and we will confirm the workable quantity for your design. Trial orders by the yard are available on our lace trim trial page."}},{"@type":"Question","name":"Can I order lace trim by the yard for a trial?","acceptedAnswer":{"@type":"Answer","text":"Yes. Our lace trim by the yard trial is made for first orders — choose a design, confirm colors and quantity, and start with a trial before a bulk order."}},{"@type":"Question","name":"Where can I buy lace wholesale from China?","acceptedAnswer":{"@type":"Answer","text":"From a Guangzhou supplier coordinating embroidery production. See our lace wholesale page for the range, the ordering process and the trial-by-the-yard route, or send your artwork on WhatsApp +86 157 6795 6637 for a quotation."}},{"@type":"Question","name":"What embroidery machines does VELORACE use?","acceptedAnswer":{"@type":"Answer","text":"Our factory runs computerized multi-head embroidery machines, including Japanese Tajima machines. They embroider lace trim, appliques, patches and custom motifs in any colour."}}]})}} />
 <section className="loti-hero home-b2b-hero" id="home"><Image className="loti-hero-background" src="/images/about/about-hero.webp" alt="custom multicolor embroidered lace trim supplier China" width={1100} height={1100} priority sizes="100vw" /><span className="loti-hero-overlay" /><div className="loti-hero-content"><p className="loti-kicker">Wholesale Lace Supplier · Embroidered Lace · Lace Trim</p><h1>Wholesale Lace Supplier — Embroidered Lace &amp; Lace Trim for Global B2B Buyers</h1><p>VELORACE LACE supplies and develops embroidered lace and lace trim for fashion brands, garment buyers, childrenswear, bridal and accessories. Custom multicolor embroidery is a core capability: send artwork or a reference image to develop thread colors, motif scale, width, repeat, base and edge construction.</p><div className="hero-actions"><WhatsAppLink className="button button-whatsapp" message={homeWhatsAppMessage} productCategory="Custom Multicolor Embroidered Lace" placement="homepage_hero_primary">Send your design on WhatsApp <ArrowRight size={17} /></WhatsAppLink><a className="button button-outline" href="/custom-multicolor-embroidered-lace">Explore multicolor customization <ArrowRight size={15} /></a></div><p className="whatsapp-cta-note">Start with a reference image + preferred colors + approximate quantity → discuss sample & quote.</p></div></section>
 <section className="loti-trust-strip">{trust.map(([value,label]) => <div key={value}><strong>{value}</strong><span>{label}</span></div>)}</section>

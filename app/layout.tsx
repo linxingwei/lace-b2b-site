@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./tailwind-utilities.generated.css";
 import SiteHeader from "@/components/SiteHeader";
+import NonHomeOrganizationJsonLd from "@/components/NonHomeOrganizationJsonLd";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Analytics from "@/components/Analytics";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
@@ -25,7 +26,6 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
-  const organization = { "@context": "https://schema.org", "@type": "Organization", "@id": "https://www.veloracelace.com/#organization", name: "VELORACE LACE", legalName: "Guangzhou Ruiyuelai Trading Co., Ltd.", description: "B2B wholesale lace supplier coordinating custom development and wholesale production of embroidered lace and lace trim for fashion brands, bridal and accessories buyers worldwide.", url: "https://www.veloracelace.com", logo: "https://www.veloracelace.com/og.png", telephone: "+86 157 6795 6637", email: "sales@veloracelace.com", address: { "@type": "PostalAddress", addressLocality: "Guangzhou", addressRegion: "Guangdong", addressCountry: "CN" }, areaServed: ["US", "EU", "GB", "AE", "SA"], contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "sales@veloracelace.com", telephone: "+86 157 6795 6637", availableLanguage: ["English", "Chinese"] }, sameAs: ["https://wa.me/message/IXEEGXESENF6F1"] };
   const website = { "@context": "https://schema.org", "@type": "WebSite", "@id": "https://www.veloracelace.com/#website", name: "VELORACE LACE", url: "https://www.veloracelace.com", inLanguage: "en", publisher: { "@id": "https://www.veloracelace.com/#organization" } };
   return (
     <html lang="en">
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         ) : null}
       </head>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <NonHomeOrganizationJsonLd />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
         <SiteHeader />
         {children}
