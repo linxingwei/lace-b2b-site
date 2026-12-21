@@ -10,6 +10,7 @@ const mainLinks = [
 ];
 
 const productLinks = [
+  ["New Development Styles", "/new-arrivals", "Explore five custom design directions for trims and appliques"],
   ["Embroidered Lace", "/embroidery-lace", "Core embroidered lace and mesh embroidery collection"],
   ["Lace Trim", "/lace-trim", "Lace borders, edgings and garment finishing trims"],
   ["Multicolor Custom Lace", "/custom-multicolor-embroidered-lace", "Custom multicolor motifs developed from artwork or references"],
