@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 type Status = "idle" | "sending" | "sent" | "fallback" | "error";
 type WhatsAppFallback = { url: string; product: string };
 
-export default function QuoteForm({ initialProduct = "", initialRequirement = "" }: { initialProduct?: string; initialRequirement?: string } = {}) {
+export default function QuoteForm({ initialProduct = "", initialRequirement = "", initialRequest = "Wholesale quotation" }: { initialProduct?: string; initialRequirement?: string; initialRequest?: "Wholesale quotation" | "Custom design support" } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [whatsappFallback, setWhatsappFallback] = useState<WhatsAppFallback | null>(null);
 
@@ -55,7 +55,7 @@ export default function QuoteForm({ initialProduct = "", initialRequirement = ""
       <input className="honeypot" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <div className="field-row"><label>YOUR NAME<input name="name" required maxLength={100} autoComplete="name" placeholder="Jane Smith" /></label><label>WORK EMAIL<input name="email" type="email" required maxLength={160} autoComplete="email" placeholder="jane@brand.com" /></label></div>
       <div className="field-row"><label>WHATSAPP (OPTIONAL)<input name="whatsapp" maxLength={80} autoComplete="tel" placeholder="+1 555 000 0000" /></label><label>PRODUCT TYPE<select name="product" required defaultValue={initialProduct}><option value="" disabled>Select a category</option><option>Embroidery Lace</option><option>Lace Trim</option><option>Custom Multicolor Embroidered Lace</option><option>Hair Bow Lace / Kids Lace Trim</option><option>Bridal Lace</option><option>3D Flower Applique</option><option>Eyelash Lace Trim</option><option>Beaded Patches</option><option>Other Custom Development</option></select></label></div>
-      <label>WHAT DO YOU NEED?<select name="request" defaultValue="Wholesale quotation"><option>Wholesale quotation</option><option>Sample / strike-off quotation</option><option>Wholesale catalog</option><option>Custom design support</option></select></label>
+      <label>WHAT DO YOU NEED?<select name="request" defaultValue={initialRequest}><option>Wholesale quotation</option><option>Sample / strike-off quotation</option><option>Wholesale catalog</option><option>Custom design support</option></select></label>
       {initialRequirement && <p className="form-note">Your design reference is prefilled. Add your target dimensions, colors, quantity (pieces, pairs or yards) and delivery country/postcode below before sending.</p>}
       <label>PROJECT DETAILS<textarea name="requirement" required defaultValue={initialRequirement} maxLength={1600} rows={5} placeholder="Design number or reference, intended application, width or size, colors, approximate quantity, destination country/postcode and target date." /></label>
       <button className="button button-gold" type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending inquiry..." : "Send wholesale inquiry"}<ArrowRight size={17} /></button>
