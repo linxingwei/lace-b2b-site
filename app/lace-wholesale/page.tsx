@@ -46,7 +46,8 @@ export default function LaceWholesalePage() {
       <p className="mt-6 text-lg leading-8">VELORACE LACE supplies lace wholesale to fashion brands, garment buyers, children&apos;s boutiques, bridal designers and fabric wholesalers. We develop custom embroidered lace trim and lace fabric from your artwork or reference image — multicolor embroidery, custom widths and colors, on mesh, tulle and other bases. Start with a trial order by the yard, approve a physical sample, then scale to bulk.</p>
       <Link className="mt-6 inline-block rounded-full bg-black px-6 py-3 text-white" href="/contact">Request samples &amp; quote</Link>
     </header>
-    <section className="mt-16">
+    <section className="mt-10 rounded-xl border p-6"><h2 className="text-2xl font-semibold">Looking specifically for lace trim?</h2><p className="mt-3 leading-7">For continuous decorative borders and embroidered edgings, explore our <Link className="font-semibold underline" href="/lace-trim">wholesale lace trim and custom lace trim</Link> collection. Compare bulk sourcing with reference-led sample development, then request a quote based on your width and quantity.</p></section>
+    <section className="mt-12">
       <h2 className="text-3xl font-semibold">Wholesale lace range</h2>
       <p className="mt-4 leading-7">Explore our lace wholesale range. Final construction and customization options are confirmed after design review.</p>
       <div className="mt-5 overflow-x-auto rounded-xl border" role="region" aria-label="Wholesale lace range" tabIndex={0}>

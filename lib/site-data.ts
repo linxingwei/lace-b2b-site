@@ -20,9 +20,9 @@ export const categories: CategoryData[] = [
   {
     slug: "lace-trim",
     name: "Lace Trim",
-    title: "Lace Trim Supplier | Embroidered & Custom Lace Trim",
-    description: "B2B lace trim supplier for embroidered lace trim, decorative edgings and custom lace development for fashion, garment, bridal and accessory buyers.",
-    intro: "Source embroidered lace trim and decorative lace edgings for fashion, garments, bridal, childrenswear and accessories. Develop colors, widths, repeats and custom motifs from your buying requirement.",
+    title: "Wholesale Lace Trim & Custom Lace Trim Supplier",
+    description: "Source wholesale lace trim for fashion, bridal and hair accessories. Develop custom lace trim from artwork or photos, approve a sample and request a bulk quote.",
+    intro: "Source wholesale embroidered lace trims for fashion brands, garment buyers, bridal designers and accessory businesses. Need a unique design? Develop custom lace trim from your artwork or reference photo, review the construction and approve a sample before bulk production.",
     image: mediaUrl("yellow-floral.jpg"),
     alt: "white and yellow embroidery lace trim supplier",
     applications: ["Dresses and fashion apparel", "Lingerie and sleepwear", "Children's clothing", "Accessories and craft collections"],
