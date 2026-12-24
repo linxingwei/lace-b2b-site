@@ -10,6 +10,35 @@ export const metadata = createPageMetadata(
   mediaUrl("pastel-collection.jpg"),
 );
 
+const faqs = [
+  {
+    question: "What should I send to start a custom lace development?",
+    answer: "Send a reference image, artwork, tech pack or physical sample, plus the intended application, approximate width, estimated quantity and destination country. If you have Pantone references or a colour swatch, include them so the palette can be reviewed before sampling."
+  },
+  {
+    question: "Can you develop lace from a photo if I have no artwork file?",
+    answer: "Yes. A clear photo of the lace, bow or garment you have in mind is enough to start. Tell us what to keep and what to change, and we will prepare a design mockup for your confirmation before sampling."
+  },
+  {
+    question: "How are MOQ, price and lead time confirmed?",
+    answer: "They depend on the design, width, construction and quantity, so they are confirmed per design after the mockup and sample review rather than quoted from a standard list. Send your reference and estimated quantity on WhatsApp and we will confirm the terms for that design."
+  },
+  {
+    question: "Can I approve a physical sample before bulk production?",
+    answer: "Yes. After the mockup is approved, a physical sample is made for you to check colours, texture and stitching. Bulk production only starts after you confirm the sample, and finished goods are photographed or filmed for your confirmation before shipping."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+
 export default function CustomDesignPage() {
   return (
     <main>
@@ -52,6 +81,22 @@ export default function CustomDesignPage() {
           <p>If the construction is not yet decided, compare <a href="/blog/3d-lace-applique-vs-flat-embroidered-applique">3D lace applique vs flat embroidered applique</a> by weight, placement, sewing, care and repeatability before requesting samples.</p>
         </div>
       </section>
+
+      <section className="custom-design-context" aria-labelledby="custom-design-faq">
+        <div>
+          <p className="eyebrow"><span /> Custom lace development</p>
+          <h2 id="custom-design-faq">Frequently asked questions</h2>
+        </div>
+        <div>
+          {faqs.map(({ question, answer }) => (
+            <div key={question}>
+              <h3 className="mb-2 text-lg font-semibold">{question}</h3>
+              <p>{answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }} />
     </main>
   );
 }
