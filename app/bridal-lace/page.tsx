@@ -22,7 +22,11 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return <>
-    <CategoryPage category={category} />
+    <CategoryPage category={category}>
+      <div className="mx-auto max-w-6xl px-5 pt-8">
+        <p className="max-w-3xl text-lg leading-8">Choose bridal lace fabric for continuous gown panels, skirts, sleeves and veil overlays. For individual decorative motifs or mirrored embroidery pairs, explore our <Link className="font-semibold underline" href="/bridal-lace-applique">custom bridal lace appliques</Link>.</p>
+      </div>
+    </CategoryPage>
     <section className="mx-auto max-w-6xl px-5 pb-14">
       <div className="rounded-2xl border border-neutral-200 p-6 md:p-8">
         <p className="text-sm font-semibold uppercase tracking-wider">Featured bridal material</p>

@@ -1,3 +1,4 @@
+import WhatsAppLink from "@/components/WhatsAppLink";
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, Factory, Palette, Send, Truck } from "lucide-react";
 import { mediaUrl } from "@/lib/media";
@@ -47,7 +48,7 @@ export default function CustomDesignPage() {
           <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Custom Design</span></nav>
           <p className="eyebrow"><span /> OEM and custom embroidery development</p>
           <h1>Custom multicolor lace development<br /><em>from artwork to sample.</em></h1>
-          <p>Send a sketch, reference image, tech pack or physical sample. We can review multicolor embroidery direction together with motif size, thread colors, repeat spacing, width, mesh base, edge construction and embellishment requirements before sampling.</p>
+          <p>VELORACE LACE develops custom embroidered lace from photos, artwork, tech packs or physical samples for fashion brands, bridal studios and accessory makers. To request a design mockup, send your reference, intended use, width and estimated quantity via <WhatsAppLink className="font-semibold underline" message="Hello VELORACE LACE, I would like to develop custom lace. I can share my reference, intended use, width and estimated quantity." productCategory="Custom Design" placement="custom_design_intro">WhatsApp +86 157 6795 6637</WhatsAppLink>. MOQ, price and lead time are confirmed per design.</p>
           <p>Start with our <a href="/custom-multicolor-embroidered-lace">custom multicolor embroidered lace</a> trim specifications and sampling route.</p>
           <a className="button button-dark" href="/custom-multicolor-embroidered-lace">Develop multicolor embroidered lace <ArrowRight size={17} /></a>
         </div>

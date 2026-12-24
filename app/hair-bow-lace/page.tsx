@@ -1,3 +1,4 @@
+import WhatsAppLink from "@/components/WhatsAppLink";
 import ProductSpecifications from "@/components/ProductSpecifications";
 import { HairBowBreadcrumb, HairBowCards, HairBowCTA, HairBowFAQ, HairBowQuoteLink } from "@/components/HairBowLace";
 import { conceptNotice, hairBowDesigns, hairBowPath, hairBowUrl, orderingAnswer } from "@/lib/hair-bow-lace";
@@ -30,8 +31,8 @@ export default function HairBowCollection() {
     <section className="bow-intro">
       <p className="eyebrow">VELORACE LACE · Multicolor embroidery for US boutique bow brands</p>
       <h1>Custom Multicolor Embroidered Lace Trim for Hair Bows</h1>
+      <p>Hair bow lace is narrow, multicolor embroidered tulle trim that boutique bow makers and accessory brands layer over ribbon. To order a sample, send your HB design code or reference photo, ribbon width, preferred colors and estimated yardage via <WhatsAppLink className="font-semibold underline" message="Hello VELORACE LACE, I would like a hair bow lace sample. I can share an HB code or photo, ribbon width, colors and estimated yardage." productCategory="Hair Bow Lace" placement="hair_bow_collection_intro">WhatsApp +86 157 6795 6637</WhatsAppLink>. MOQ, price and lead time are confirmed per design.</p>
       <p className="bow-lead">Narrow embroidered tulle trim · 12 motif-led design concepts</p>
-      <p>Decorative multicolor tulle lace overlays developed for children&apos;s boutique hair bows and hair accessories in the United States. Choose a motif direction and develop a custom lace ribbon around your backing ribbon, bow shape, seasonal theme and brand colors.</p>
       <HairBowCTA placement="hair_bow_collection_hero" />
       <HairBowQuoteLink />
       <p className="bow-notice">{conceptNotice}</p>
