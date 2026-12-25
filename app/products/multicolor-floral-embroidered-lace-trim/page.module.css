@@ -43,10 +43,8 @@
 .page h3 { font-size: 23px; line-height: 1.22; letter-spacing: -0.015em; }
 .hero figure { grid-column: 2; grid-row: 1 / 3; align-self: center; margin: 0; }
 
-/* Keep the custom order focused on the embroidery below the listing's stock banner. */
-.detail { position: relative; aspect-ratio: 1.44; overflow: hidden; background: #edebe4; }
+.detail { position: relative; aspect-ratio: 960 / 668; overflow: hidden; background: #edebe4; }
 .detail img, .swatches img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.detail img { object-position: center bottom; }
 .swatches {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -62,7 +60,6 @@
   cursor: zoom-in;
 }
 .swatches a:focus-visible { outline: 2px solid var(--rose); outline-offset: 2px; }
-.swatches img { transform: scale(1.6); }
 
 .hero figcaption { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .brief p, .process p, .faq p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.7; }
