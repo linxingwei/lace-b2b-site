@@ -1,3 +1,4 @@
+import { AbayaTrim } from "@/components/TrimSourcing";
 import CategoryPage from "@/components/CategoryPage";
 import { categoryBySlug } from "@/lib/site-data";
 import { categoryMetadata } from "@/lib/seo";
@@ -36,8 +37,9 @@ export default function Page() {
         <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {sourcing.map(([title, body]) => <article key={title} className="rounded-xl border border-neutral-200 bg-white p-4"><h3 className="font-semibold">{title}</h3><p className="mt-2 text-sm leading-6 text-neutral-700">{body}</p></article>)}
         </div>
-        <p className="mt-4 leading-7 text-neutral-700">MOQ, sample cost, finished specifications, unit price and lead time are confirmed for each reviewed design. For specific applications, see <Link className="font-semibold underline" href="/hair-bow-lace">hair bow lace trim</Link> and <Link className="font-semibold underline" href="/bridal-lace">bridal lace</Link>. For fabrics, appliques and other B2B lace products, browse our <Link className="font-semibold underline" href="/lace-wholesale">complete wholesale lace range</Link>.</p>
+        <p className="mt-4 leading-7 text-neutral-700">MOQ, sample cost, finished specifications, unit price and lead time are confirmed for each reviewed design. For specific applications, see <a className="font-semibold underline" href="#abaya-lace-trim">abaya lace trim</a>, <Link className="font-semibold underline" href="/hair-bow-lace">hair bow lace trim</Link> and <Link className="font-semibold underline" href="/bridal-lace">bridal lace</Link>. For fabrics, appliques and other B2B lace products, browse our <Link className="font-semibold underline" href="/lace-wholesale">complete wholesale lace range</Link>.</p>
       </div>
     </section>
+    <AbayaTrim />
   </CategoryPage>;
 }

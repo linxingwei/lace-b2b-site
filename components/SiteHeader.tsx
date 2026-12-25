@@ -13,6 +13,8 @@ const productLinks = [
   ["New Development Styles", "/new-arrivals", "Explore five custom design directions for trims and appliques"],
   ["Embroidered Lace", "/embroidery-lace", "Core embroidered lace and mesh embroidery collection"],
   ["Lace Trim", "/lace-trim", "Lace borders, edgings and garment finishing trims"],
+  ["Multicolor Lace Trim", "/products#multicolor-lace-trim", "See the floral color range and check ready stock by shade"],
+  ["Abaya Lace Trim", "/lace-trim#abaya-lace-trim", "Plan embroidered edges for cuffs, hems and front openings"],
   ["Multicolor Custom Lace", "/custom-multicolor-embroidered-lace", "Custom multicolor motifs developed from artwork or references"],
   ["Bridal Lace", "/bridal-lace", "Lace for gowns, veils and couture bridalwear"],
   ["3D Lace Applique", "/3d-flower-applique", "Dimensional motifs and floral embellishments"],

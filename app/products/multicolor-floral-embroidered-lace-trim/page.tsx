@@ -4,11 +4,11 @@ import Link from "next/link";
 import { ClipboardCheck, Image as Photo, MessageCircle, PenTool, SwatchBook } from "lucide-react";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import { absoluteUrl, siteName } from "@/lib/seo";
+import { colorPhotos, floralColorCount, floralTrimImage, floralTrimPath as path, stockInquiry } from "@/lib/floral-trim";
 import styles from "./page.module.css";
 
-const path = "/products/multicolor-floral-embroidered-lace-trim";
 const title = "Multicolor Floral Embroidered Lace Trim | Custom Colors";
-const description = "Customize narrow floral embroidered polyester lace trim for hair bows, childrenswear, cuffs and hems. Approve the colors and width on a sample before ordering.";
+const description = `Explore ${floralColorCount} color options for embroidered polyester floral lace trim for hair bows, cuffs and hems. Check stock by shade or request a custom sample.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -17,12 +17,6 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: absoluteUrl(path), siteName, type: "website" },
   twitter: { card: "summary", title, description },
 };
-
-const colorPhotos = [
-  { src: `${path}/floral-lace-pink.avif`, color: "Pink" },
-  { src: `${path}/floral-lace-royal-blue.avif`, color: "Royal blue" },
-  { src: `${path}/floral-lace-yellow.avif`, color: "Yellow" },
-];
 
 const steps = [
   { icon: Photo, title: "Send a reference", text: "Share a photo, your preferred colors and the width of the ribbon, cuff or hem." },
@@ -66,13 +60,13 @@ export default function FloralTrimPage() {
       </nav>
       <section className={styles.hero} aria-labelledby="floral-trim">
         <header>
-          <p className="eyebrow"><span /> Custom development</p>
+          <p className="eyebrow"><span /> Ready stock inquiries &amp; custom development</p>
           <h1 id="floral-trim">Multicolor Floral Embroidered Lace Trim <em>| Custom Colors</em></h1>
         </header>
         <figure>
           <div className={styles.detail}>
             <Image
-              src={`${path}/floral-lace-colors.avif`}
+              src={floralTrimImage}
               alt="Teal and mint floral lace trim beside folded samples in pink, red, gold and other thread colors"
               width={960} height={668} priority unoptimized
             />
@@ -86,28 +80,45 @@ export default function FloralTrimPage() {
                   alt={`${color} embroidered flowers with a looped lace edge`}
                   width={1080} height={432} unoptimized
                 />
+                <span>{color}</span>
               </a>
             ))}
           </div>
           <figcaption>Actual product photos. Select a color to see the stitching up close.</figcaption>
         </figure>
         <div className={styles.brief}>
-          <p>This narrow polyester lace trim features a row of embroidered flowers and a looped edge. Match the flowers to the ribbon on your <Link href="/hair-bow-lace">hair bows</Link> or use the trim along cuffs and hems on childrenswear.</p>
-          <p>The photos show the actual trim in different colors. For custom development, thread colors are confirmed per design. The approved physical sample determines the final colors, width and finish.</p>
-          <WhatsAppLink
-            className={styles.inquiry}
-            placement="multicolor_floral_trim_hero"
-            productCategory="Multicolor Floral Embroidered Lace Trim"
-            message="Hello VELORACE LACE, I would like to develop multicolor floral embroidered lace trim. I can send my reference photo, intended use, preferred colors, width and estimated quantity. Please advise on the mockup and sample."
-          >
-            <MessageCircle size={19} aria-hidden="true" />
-            <span>WhatsApp +86 157 6795 6637</span>
-          </WhatsAppLink>
-          <p className={styles.terms}>MOQ and lead time are confirmed per design.</p>
+          <p>Choose a shade to match your ribbon or fabric. The embroidered flowers repeat along a narrow band with a looped edge.</p>
+          <dl className={styles.specs} aria-label="Product details">
+            <div><dt>Colors</dt><dd>{floralColorCount} color options for this floral pattern. Each trim is shown in a single shade.</dd></div>
+            <div><dt>Material</dt><dd>Polyester</dd></div>
+            <div><dt>Applications</dt><dd><Link href="/hair-bow-lace">Hair bows</Link>, childrenswear, sleeve cuffs and garment hems</dd></div>
+            <div><dt>Ready stock</dt><dd>Availability depends on the shade and length you need. <Link href="/products#multicolor-lace-trim">Check individual colors</Link>.</dd></div>
+          </dl>
+          <p>Custom colors and width are confirmed per design. Review the mockup first. Bulk production starts only after you approve the physical sample.</p>
+          <div className={styles.actions}>
+            <WhatsAppLink
+              className={styles.inquiry}
+              placement="multicolor_floral_trim_stock"
+              productCategory="Multicolor Lace Trim"
+              message={stockInquiry()}
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Check stock on WhatsApp
+            </WhatsAppLink>
+            <WhatsAppLink
+              className={styles.custom}
+              placement="multicolor_floral_trim_hero"
+              productCategory="Multicolor Floral Embroidered Lace Trim"
+              message="Hello VELORACE LACE, I would like to develop multicolor floral embroidered lace trim. I can send my reference photo, intended use, preferred colors, width and estimated quantity. Please advise on the mockup and sample."
+            >
+              <span>Discuss custom colors</span>
+            </WhatsAppLink>
+          </div>
+          <p className={styles.terms}>WhatsApp +86 157 6795 6637 · MOQ and lead time are confirmed per design.</p>
         </div>
       </section>
       <section className={styles.process} aria-labelledby="ordering">
-        <h2 id="ordering">How to order</h2>
+        <h2 id="ordering">How to order custom trim</h2>
         <ol>
           {steps.map(({ icon: Icon, title, text }) => (
             <li key={title}>
