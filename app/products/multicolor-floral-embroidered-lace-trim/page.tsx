@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 
 const path = "/products/multicolor-floral-embroidered-lace-trim";
 const title = "Multicolor Floral Embroidered Lace Trim | Custom Colors";
-const description = "Develop narrow multicolor floral embroidered lace trim for hair bows, childrenswear, cuffs and hems. Review custom colors and width on a physical sample before ordering.";
+const description = "Customize narrow floral embroidered polyester lace trim for hair bows, childrenswear, cuffs and hems. Approve the colors and width on a sample before ordering.";
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -17,6 +17,12 @@ export const metadata: Metadata = {
   openGraph: { title, description, url: absoluteUrl(path), siteName, type: "website" },
   twitter: { card: "summary", title, description },
 };
+
+const colorPhotos = [
+  { src: `${path}/floral-lace-pink.avif`, color: "Pink" },
+  { src: `${path}/floral-lace-royal-blue.avif`, color: "Royal blue" },
+  { src: `${path}/floral-lace-yellow.avif`, color: "Yellow" },
+];
 
 const steps = [
   { icon: Photo, title: "Send a reference", text: "Share a photo, your preferred colors and the width of the ribbon, cuff or hem." },
@@ -35,8 +41,8 @@ const faqs = [
     answer: "Send a reference photo on WhatsApp and tell us where the trim will be used. Include the ribbon or garment width, preferred colors and estimated quantity so we can prepare a design mockup for review.",
   },
   {
-    question: "How are the MOQ and price confirmed?",
-    answer: "We review the embroidery, finished width and requested quantity with you. MOQ, price and lead time are confirmed per design.",
+    question: "How are MOQ and lead time confirmed?",
+    answer: "We review the embroidery, finished width and requested quantity with you. MOQ and lead time are confirmed per design.",
   },
 ];
 
@@ -66,16 +72,28 @@ export default function FloralTrimPage() {
         <figure>
           <div className={styles.detail}>
             <Image
-              src="/products/embroidered-lace/embroidered-lace-scallop.webp"
-              alt="Ivory embroidered flowers with pink stems and a scalloped pink edge on sheer mesh"
-              width={800} height={800} priority unoptimized
+              src={`${path}/floral-lace-colors.avif`}
+              alt="Teal and mint floral lace trim beside folded samples in pink, red, gold and other thread colors"
+              width={960} height={960} priority unoptimized
             />
           </div>
-          <figcaption>Embroidery reference only. Thread colors are confirmed per design.</figcaption>
+          <div className={styles.swatches}>
+            {colorPhotos.map(({ src, color }) => (
+              <a key={src} href={src} target="_blank" rel="noreferrer"
+                aria-label={`View full-size photo of ${color.toLowerCase()} floral lace trim in a new tab`}>
+                <Image
+                  src={src}
+                  alt={`${color} embroidered flowers with a looped lace edge`}
+                  width={1080} height={1080} unoptimized
+                />
+              </a>
+            ))}
+          </div>
+          <figcaption>Actual product photos. Select a color to see the stitching up close.</figcaption>
         </figure>
         <div className={styles.brief}>
-          <p>This narrow floral trim adds a line of multicolor embroidery to <Link href="/hair-bow-lace">hair bows</Link> and childrenswear. Match the flowers to your ribbon or repeat the motif along cuffs and hems.</p>
-          <p>This is a custom development style. The photo is a design reference only. The approved physical sample determines the final colors, width and finish.</p>
+          <p>This narrow polyester lace trim features a row of embroidered flowers and a looped edge. Match the flowers to the ribbon on your <Link href="/hair-bow-lace">hair bows</Link> or use the trim along cuffs and hems on childrenswear.</p>
+          <p>The photos show the actual trim in different colors. For custom development, thread colors are confirmed per design. The approved physical sample determines the final colors, width and finish.</p>
           <WhatsAppLink
             className={styles.inquiry}
             placement="multicolor_floral_trim_hero"
@@ -85,7 +103,7 @@ export default function FloralTrimPage() {
             <MessageCircle size={19} aria-hidden="true" />
             <span>WhatsApp +86 157 6795 6637</span>
           </WhatsAppLink>
-          <p className={styles.terms}>MOQ, price and lead time are confirmed per design.</p>
+          <p className={styles.terms}>MOQ and lead time are confirmed per design.</p>
         </div>
       </section>
       <section className={styles.process} aria-labelledby="ordering">
