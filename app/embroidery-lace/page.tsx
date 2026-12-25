@@ -63,6 +63,7 @@ export default function Page() {
         <h2 className="mt-3 text-2xl font-semibold">Need several thread colors in one lace design?</h2>
         <p className="mt-4 leading-7 text-neutral-700">For colorful motifs, seasonal palettes and narrow trims, start with our multicolor development page. Share the thread colors, motif size, width, repeat and mesh base you need. We can review these details against a physical sample.</p>
         <Link className="mt-5 inline-block font-semibold underline" href="/custom-multicolor-embroidered-lace">Custom Multicolor Embroidered Lace Trim</Link>
+        <p className="mt-4 leading-7 text-neutral-700">For a narrow border on cuffs or hems, explore our <Link className="font-semibold underline" href="/products/multicolor-floral-embroidered-lace-trim">multicolor floral embroidered lace trim</Link>.</p>
       </article>
     </section>
 
