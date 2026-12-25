@@ -74,7 +74,7 @@ export default function FloralTrimPage() {
             <Image
               src={`${path}/floral-lace-colors.avif`}
               alt="Teal and mint floral lace trim beside folded samples in pink, red, gold and other thread colors"
-              width={960} height={960} priority unoptimized
+              width={960} height={668} priority unoptimized
             />
           </div>
           <div className={styles.swatches}>
@@ -84,7 +84,7 @@ export default function FloralTrimPage() {
                 <Image
                   src={src}
                   alt={`${color} embroidered flowers with a looped lace edge`}
-                  width={1080} height={1080} unoptimized
+                  width={1080} height={432} unoptimized
                 />
               </a>
             ))}
