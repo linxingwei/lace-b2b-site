@@ -42,6 +42,7 @@ export default function HairBowCollection() {
       <p>This B2B collection supports boutique bow brands, hair accessory designers, bow makers and wholesale supply buyers. Christmas, Halloween, back-to-school, ballet, faith, bunny, teddy bear and cherry concepts help buyers plan seasonal and evergreen releases for the US market.</p>
       <p>Product development uses inches and yards first for US buying conversations. Final production documents may also include millimeters and meters. Send the backing ribbon width, bow size and intended launch season so the motif repeat can be reviewed around the finished bow.</p>
       <p>Need a completely different palette or motif? Start with our <a href="/custom-multicolor-embroidered-lace"><strong>custom multicolor embroidered lace development</strong></a> page and send the reference image, target thread colors, width and application.</p>
+      <p>For a floral overlay, explore our <a className="font-semibold underline" href="/products/multicolor-floral-embroidered-lace-trim">multicolor floral embroidered lace trim</a> and match the thread colors to your ribbon.</p>
     </section>
     <section className="bow-guide">
       <p className="eyebrow">Reference-image development</p>
