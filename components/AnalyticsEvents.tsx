@@ -51,6 +51,7 @@ export default function AnalyticsEvents() {
           inquiry_method: "whatsapp",
           product_category: anchor.dataset.productCategory || productCategory(window.location.pathname),
           cta_placement: anchor.dataset.ctaPlacement || "unclassified_whatsapp_link",
+          design_reference: anchor.dataset.designReference || undefined,
         };
         trackEvent("whatsapp_lead_click", lead);
       } else if (href.startsWith("mailto:")) {
@@ -60,7 +61,7 @@ export default function AnalyticsEvents() {
       } else if (/catalog|yupoo/i.test(`${href} ${anchor.textContent || ""}`)) {
         trackEvent("catalog_click", common);
       } else if (href.includes("#contact") || (new URL(href).origin === window.location.origin && new URL(href).pathname === "/contact" && /quote|inquir|sample/i.test(anchor.textContent || "")) || /request (?:samples|a quote)|get free samples/i.test(anchor.textContent || "")) {
-        trackEvent("inquiry_cta_click", { ...common, ...attribution, product_category: anchor.dataset.productCategory || productCategory(window.location.pathname) });
+        trackEvent("inquiry_cta_click", { ...common, ...attribution, product_category: anchor.dataset.productCategory || productCategory(window.location.pathname), cta_placement: anchor.dataset.ctaPlacement || undefined, design_reference: anchor.dataset.designReference || undefined });
       }
     }
 

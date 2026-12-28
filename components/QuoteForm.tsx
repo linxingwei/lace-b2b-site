@@ -7,7 +7,7 @@ import { trackEvent } from "@/lib/analytics";
 type Status = "idle" | "sending" | "sent" | "fallback" | "error";
 type WhatsAppFallback = { url: string; product: string };
 
-export default function QuoteForm({ initialProduct = "", initialRequirement = "", initialRequest = "Wholesale quotation" }: { initialProduct?: string; initialRequirement?: string; initialRequest?: "Wholesale quotation" | "Custom design support" } = {}) {
+export default function QuoteForm({ initialProduct = "", initialRequirement = "", initialRequest = "Wholesale quotation", initialDesignReference }: { initialProduct?: string; initialRequirement?: string; initialRequest?: "Wholesale quotation" | "Custom design support"; initialDesignReference?: string } = {}) {
   const [status, setStatus] = useState<Status>("idle");
   const [whatsappFallback, setWhatsappFallback] = useState<WhatsAppFallback | null>(null);
 
@@ -37,10 +37,10 @@ export default function QuoteForm({ initialProduct = "", initialRequirement = ""
       if (response.ok && result.delivered) {
         setStatus("sent");
         form.reset();
-        trackEvent("generate_lead", { inquiry_method: "form", product_category: product, landing_page: landingPage, page_path: window.location.pathname, utm_source: firstSource, utm_medium: payload.utm_medium, utm_campaign: payload.utm_campaign, referrer: firstReferrer });
+        trackEvent("generate_lead", { inquiry_method: "form", product_category: product, design_reference: initialDesignReference, landing_page: landingPage, page_path: window.location.pathname, utm_source: firstSource, utm_medium: payload.utm_medium, utm_campaign: payload.utm_campaign, referrer: firstReferrer });
         return;
       }
-      if (response.ok && result.fallback === "whatsapp") {
+      if ((response.ok && result.fallback === "whatsapp") || response.status >= 500) {
         offerWhatsAppFallback();
         return;
       }
@@ -64,14 +64,14 @@ export default function QuoteForm({ initialProduct = "", initialRequirement = ""
         <button type="button" className="form-whatsapp form-whatsapp-fallback" onClick={() => {
           window.open(whatsappFallback.url, "_blank", "noopener,noreferrer");
           trackEvent("whatsapp_lead_click", {
-            inquiry_method: "whatsapp", product_category: whatsappFallback.product,
+            inquiry_method: "whatsapp", product_category: whatsappFallback.product, design_reference: initialDesignReference,
             cta_placement: "inquiry_form_fallback", page_path: window.location.pathname,
             landing_page: window.sessionStorage.getItem("velora_landing_page") || window.location.pathname,
             link_url: "https://wa.me/", link_text: "Continue in WhatsApp",
           });
         }}><MessageCircle size={16} /> Continue in WhatsApp</button>
       ) : (
-        <a className="form-whatsapp" href="https://wa.me/message/IXEEGXESENF6F1" target="_blank" rel="noreferrer" data-product-category="General Lace & Embellishments" data-cta-placement="inquiry_form_whatsapp_option"><MessageCircle size={16} /> Prefer WhatsApp Business?</a>
+        <a className="form-whatsapp" href={initialDesignReference ? `https://wa.me/8615767956637?text=${encodeURIComponent(`Hello VELORACE LACE, I would like a quote for ${initialRequirement.trim()}.`)}` : "https://wa.me/message/IXEEGXESENF6F1"} target="_blank" rel="noreferrer" data-product-category={initialProduct || "General Lace & Embellishments"} data-cta-placement="inquiry_form_whatsapp_option" data-design-reference={initialDesignReference}><MessageCircle size={16} /> Prefer WhatsApp Business?</a>
       ))}
     </form>
   );
