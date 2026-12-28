@@ -277,27 +277,3 @@ button,input,select,textarea { font:inherit; }
 @media(min-width:640px){.loti-trend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1024px){.loti-trend-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .loti-trend-card img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;display:block}
-
-
-/* Xinlibiao-inspired homepage showcase (Preview) */
-.xl-banner{padding:18px clamp(16px,4vw,56px) 4px}
-.xl-banner-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.xl-banner-card{position:relative;flex:0 0 min(860px,92vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff}
-.xl-banner-card img{width:100%;height:min(460px,58vw);object-fit:cover;display:block}
-.xl-banner-copy{position:absolute;inset:auto 0 0 0;padding:56px 24px 20px;background:linear-gradient(transparent,rgba(20,12,8,.82));display:flex;flex-direction:column;gap:6px}
-.xl-banner-copy strong{font-size:clamp(24px,4vw,42px);line-height:1.05}
-.xl-banner-copy small{font-size:15px;opacity:.92}
-.xl-banner-copy em{font-style:normal;font-size:12px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
-.xl-series-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.xl-series-card{border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;box-shadow:0 8px 28px rgba(60,35,20,.10)}
-.xl-series-card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.xl-series-card span{display:flex;flex-direction:column;gap:4px;padding:16px}
-.xl-series-card strong{font-size:19px}
-.xl-dense-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.xl-dense-grid-3{grid-template-columns:repeat(3,1fr)}
-.xl-dense-card{border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;background:#fff;box-shadow:0 6px 22px rgba(60,35,20,.08);display:flex;flex-direction:column}
-.xl-dense-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
-.xl-dense-card span{padding:12px 14px 2px;font-weight:650}
-.xl-dense-card small{padding:0 14px 14px;opacity:.72}
-.xl-abaya .hero-actions{margin-top:20px}
-@media(max-width:900px){.xl-series-grid{grid-template-columns:1fr}.xl-dense-grid,.xl-dense-grid-3{grid-template-columns:repeat(2,1fr)}}
