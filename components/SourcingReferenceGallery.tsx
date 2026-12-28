@@ -38,7 +38,7 @@ export default function SourcingReferenceGallery({ id, title, description, items
   links?: Partial<Record<SourcingReferenceKey, string>>;
 }) {
   return (
-    <section id={id} className={className} aria-labelledby={id + "-title"} style={{ paddingTop: "2rem", paddingBottom: "2rem" }}>
+    <section id={id} className={className} aria-labelledby={id + "-title"} style={{ paddingTop: "2rem", paddingBottom: "2rem", scrollMarginTop: "112px" }}>
       <h2 id={id + "-title"} style={{ fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 600, lineHeight: 1.2 }}>{title}</h2>
       <p style={{ marginTop: "0.75rem", maxWidth: "72ch", lineHeight: 1.65 }}>{description}</p>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1.25rem", marginTop: "1.5rem" }}>
