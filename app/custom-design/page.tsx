@@ -1,3 +1,4 @@
+import SourcingReferenceGallery from "@/components/SourcingReferenceGallery";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import Image from "next/image";
 import { ArrowRight, BadgeCheck, Factory, Palette, Send, Truck } from "lucide-react";
@@ -66,6 +67,7 @@ export default function CustomDesignPage() {
         </div>
       </section>
 
+      <div className="section"><SourcingReferenceGallery id="custom-development-references" title="Compare motif, color and edge directions" description="A reference image can help define the shape and color of the embroidery before artwork and a physical sample are prepared." items={["coloredTrim", "multicolorTrim", "whiteTrim"]} /></div>
       <section className="custom-design-context" aria-labelledby="multicolor-design-title">
         <div><p className="eyebrow"><span /> Core capability</p><h2 id="multicolor-design-title">Need several embroidery colors in one lace design?</h2></div>
         <div>

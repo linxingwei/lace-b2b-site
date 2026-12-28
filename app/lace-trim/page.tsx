@@ -1,3 +1,4 @@
+import SourcingReferenceGallery from "@/components/SourcingReferenceGallery";
 import CategoryPage from "@/components/CategoryPage";
 import { categoryBySlug } from "@/lib/site-data";
 import { categoryMetadata } from "@/lib/seo";
@@ -15,6 +16,7 @@ const sourcing = [
 
 export default function Page() {
   return <CategoryPage category={category}>
+    <div className="mx-auto max-w-6xl px-5"><SourcingReferenceGallery id="trim-sourcing-references" title="Decorative lace trim references" description="Compare different color palettes, cutwork, floral and fringe edge constructions. Share your preferred design and garment application to check availability or custom development." items={["coloredTrim", "multicolorTrim", "whiteTrim", "blackTrim"]} /><p style={{ marginBottom: "1.5rem" }}><Link className="text-link" href="/abaya-kaftan-lace-trim">Explore abaya and kaftan lace trim sourcing →</Link></p></div>
     <section className="mx-auto max-w-6xl px-5 py-10 md:py-14" aria-labelledby="lace-trim-buying-title">
       <h2 id="lace-trim-buying-title" className="text-3xl font-semibold">Choose your lace trim sourcing route</h2>
       <div className="mt-6 grid gap-5 md:grid-cols-2">
