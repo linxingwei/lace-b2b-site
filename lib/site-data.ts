@@ -42,8 +42,8 @@ export const categories: CategoryData[] = [
   {
     slug: "embroidery-lace",
     name: "Embroidery Lace",
-    title: "Embroidered Lace Supplier | Custom Embroidery Lace",
-    description: "Embroidered lace supplier for garment factories, fashion brands and textile buyers, with custom motifs, multicolor embroidery and sample development.",
+    title: "Custom Embroidered Lace Trim & Fabric for Brands",
+    description: "Custom embroidered lace trim and fabric developed from your artwork or sample — multicolor motifs for fashion brands, bridal and children's wear. Mockup confirmed before sampling. WhatsApp us your design for a quote.",
     intro: "Source embroidered lace and develop custom motifs on mesh, organza and suitable specialty bases. References and artwork can be reviewed for multicolor embroidery, scale, repeat and sample development.",
     image: mediaUrl("embroidered-lace/embroidered-lace-butterfly.webp"),
     alt: "pastel butterfly embroidered mesh lace trim",
