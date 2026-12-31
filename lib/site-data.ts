@@ -1,4 +1,5 @@
 import { mediaUrl } from "@/lib/media";
+import { spring2027Articles } from "@/lib/spring-2027-articles";
 
 export type CategoryData = {
   slug: string;
@@ -138,6 +139,7 @@ export type ArticleData = {
   alt: string;
   date: string;
   modifiedDate?: string;
+  imageNotice?: string;
   sections: { heading: string; paragraphs: string[]; image?: string; alt?: string; caption?: string }[];
   faqs?: { question: string; answer: string }[];
   related?: { href: string; label: string }[];
@@ -162,6 +164,7 @@ export type ArticleData = {
 };
 
 export const articles: ArticleData[] = [
+  ...spring2027Articles,
   {
     slug: "3d-lace-applique-vs-flat-embroidered-applique",
     title: "3D Lace Applique vs Flat Embroidered Applique: Which Is Better for Bridal Dresses?",
