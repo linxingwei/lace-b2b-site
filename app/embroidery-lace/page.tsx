@@ -63,7 +63,7 @@ export default function Page() {
         <p className="text-sm font-semibold uppercase tracking-wider">Prepare your RFQ</p>
         <h2 className="mt-3 text-2xl font-semibold">What to send for a useful quotation</h2>
         <p className="mt-4 leading-7 text-neutral-700">Send an image or artwork. Include your preferred colors, approximate finished width, intended use, estimated quantity, sample needs and destination country. Not sure about the repeat, base fabric or edge? We can review those during development.</p>
-        <Link className="mt-5 inline-block font-semibold underline" href="/contact">Send your embroidery lace inquiry</Link>
+        <Link className="mt-5 inline-block font-semibold underline" href="/contact">Send reference + width + quantity → sample & quote</Link>
       </article>
       <article className="rounded-2xl border border-neutral-200 p-7">
         <p className="text-sm font-semibold uppercase tracking-wider">Multicolor specialist</p>
@@ -84,7 +84,7 @@ export default function Page() {
           <Link className="font-semibold underline" href="/bridal-lace">Bridal Lace</Link>
           <Link className="font-semibold underline" href="/beaded-patches">Beaded Patches with Rope — Gulf Gifts &amp; Accessories</Link>
           <Link className="font-semibold underline" href="/types-of-lace-fabric">Types of Lace Fabric Guide</Link>
-          <Link className="font-semibold underline" href="/contact">Request a Sample / Quote</Link>
+          <Link className="font-semibold underline" href="/contact">Send reference + width + quantity → sample & quote</Link>
         </div>
       </div>
     </section>
