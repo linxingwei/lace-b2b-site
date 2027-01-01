@@ -52,7 +52,7 @@ export default function CustomDesignPage() {
           <p>VELORACE LACE develops custom embroidered lace from photos, artwork, tech packs or physical samples for fashion brands, bridal studios and accessory makers. To request a design mockup, send your reference, intended use, width and estimated quantity via <WhatsAppLink className="font-semibold underline" message="Hello VELORACE LACE, I would like to develop custom lace. I can share my reference, intended use, width and estimated quantity." productCategory="Custom Design" placement="custom_design_intro">WhatsApp +86 157 6795 6637</WhatsAppLink>. MOQ, price and lead time are confirmed per design.</p>
           <p>Start with our <a href="/custom-multicolor-embroidered-lace">custom multicolor embroidered lace</a> trim specifications and sampling route.</p>
           <p>Browse <a href="/embroidery-lace">see embroidered lace styles</a> for motif and base directions.</p>
-          <a className="button button-dark" href="/custom-multicolor-embroidered-lace">Develop multicolor embroidered lace <ArrowRight size={17} /></a>
+          <a className="button button-dark" href="/custom-multicolor-embroidered-lace">Send reference + width + quantity → sample & quote <ArrowRight size={17} /></a>
         </div>
         <div className="inner-hero-image"><Image src={mediaUrl("pastel-collection.jpg")} alt="Multicolor custom embroidered lace and floral applique development references" width={1200} height={1200} priority sizes="(max-width: 900px) 100vw, 50vw" /></div>
       </section>
