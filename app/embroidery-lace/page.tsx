@@ -14,6 +14,13 @@ const steps = [
   ["4. Bulk", "After sample approval, confirm the written specification, quantity, lead time and bulk production terms."],
 ] as const;
 
+const collarFaqs = [
+  ["Can VELORACE develop custom embroidered lace collars and neckline trims?", "Send a reference photo, sketch or physical sample of the collar shape, motif and edge finish you need. We review the embroidery construction for your design and confirm feasibility at the mockup stage, then with a physical sample before any bulk order. Contact us on WhatsApp +86 157 6795 6637 with your references, target colours and approximate quantity."],
+  ["What information do you need to quote a lace collar or neckline trim?", "Please share the collar outline or neckline measurements, preferred motif and colours, base material if you have a preference, and your approximate quantity. Price and minimum quantity are confirmed per design after we review the construction, rather than from a generic price list."],
+  ["Can the motif and colours match our garment design?", "Yes — custom embroidery development starts from your reference. We prepare a mockup for your approval first, adjust the design and colours with you, and only move to a physical sample once the mockup is approved."],
+  ["What is the MOQ and lead time for custom lace collars?", "MOQ and lead time depend on the design, motif density and production method, so we confirm them per design after reviewing your reference and quantity."],
+] as const;
+
 export default function Page() {
   return <>
     <CategoryPage category={category} />
@@ -56,7 +63,7 @@ export default function Page() {
         <p className="text-sm font-semibold uppercase tracking-wider">Prepare your RFQ</p>
         <h2 className="mt-3 text-2xl font-semibold">What to send for a useful quotation</h2>
         <p className="mt-4 leading-7 text-neutral-700">Send an image or artwork. Include your preferred colors, approximate finished width, intended use, estimated quantity, sample needs and destination country. Not sure about the repeat, base fabric or edge? We can review those during development.</p>
-        <Link className="mt-5 inline-block font-semibold underline" href="/contact">Send your embroidery lace inquiry</Link>
+        <Link className="mt-5 inline-block font-semibold underline" href="/contact">Send reference + width + quantity → sample & quote</Link>
       </article>
       <article className="rounded-2xl border border-neutral-200 p-7">
         <p className="text-sm font-semibold uppercase tracking-wider">Multicolor specialist</p>
@@ -77,9 +84,15 @@ export default function Page() {
           <Link className="font-semibold underline" href="/bridal-lace">Bridal Lace</Link>
           <Link className="font-semibold underline" href="/beaded-patches">Beaded Patches with Rope — Gulf Gifts &amp; Accessories</Link>
           <Link className="font-semibold underline" href="/types-of-lace-fabric">Types of Lace Fabric Guide</Link>
-          <Link className="font-semibold underline" href="/contact">Request a Sample / Quote</Link>
+          <Link className="font-semibold underline" href="/contact">Send reference + width + quantity → sample & quote</Link>
         </div>
       </div>
+    </section>
+    <section className="mx-auto max-w-6xl px-5 pb-16">
+      <h2 className="text-3xl font-semibold">Custom lace collar and neckline trim FAQ</h2>
+      {collarFaqs.map(([q, a]) => <article className="mt-6" key={q}><h3 className="text-xl font-semibold">{q}</h3><p className="mt-2 leading-7 text-neutral-700">{a}</p></article>)}
+      <p className="mt-8 leading-7 text-neutral-700">Related sourcing routes: <Link className="font-semibold underline" href="/hair-bow-lace">hair bow lace</Link>, <Link className="font-semibold underline" href="/bridal-lace-applique">bridal lace appliques</Link>, and our <Link className="font-semibold underline" href="/custom-design">custom lace development process</Link>.</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:collarFaqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}} />
     </section>
   </>;
 }

@@ -20,6 +20,13 @@ export const metadata: Metadata = {
   },
 };
 
+const bridalFaqs = [
+  ["Can you supply hand-beaded or pearl-and-crystal bridal lace for couture gowns?", "Send reference photos or a swatch of the beadwork, pearl and crystal effect you need. We review the construction route for your design and confirm feasibility at the mockup and physical sample stage before any bulk order. Price and minimum quantity are confirmed per design after review — contact us on WhatsApp +86 157 6795 6637 with your references and approximate quantity."],
+  ["Do you offer Chantilly-style lace for veils and bridal overlays?", "Share the Chantilly pattern, width and application (veil edge, overlay, sleeves or bodice) you are sourcing. We check the suitable base, motif scale and edge construction for development, and a physical sample is approved before production. Minimum quantity and price are confirmed per design."],
+  ["How do bridal designers start a custom lace order with VELORACE?", "Start with a reference image, preferred colors, target width and approximate quantity. We review the embroidery construction, prepare a mockup for approval, then a physical sample; bulk production follows the approved sample. Send your references on WhatsApp +86 157 6795 6637."],
+  ["What is the MOQ and lead time for bridal lace?", "MOQ and lead time depend on the design, beadwork level and production method, so we confirm them per design after reviewing your reference and quantity rather than publishing a generic number."],
+] as const;
+
 export default function Page() {
   return <>
     <CategoryPage category={category}>
@@ -34,6 +41,11 @@ export default function Page() {
         <p className="mt-3 max-w-3xl text-neutral-700">Compare real fabric panels, embroidery details, scalloped borders and wedding gown applications before requesting a physical sample.</p>
         <Link className="mt-5 inline-block font-semibold underline" href="/bridal-lace/embroidered-tulle">View fine embroidered tulle bridal lace</Link><p className="mt-4 text-neutral-700">For gown bodices and veils, compare fabric panels with <Link className="font-semibold underline" href="/bridal-lace-applique">bridal lace appliqué motifs and matched pairs</Link>.</p>
       </div>
+    </section>
+    <section className="mx-auto max-w-6xl px-5 pb-14">
+      <h2 className="text-3xl font-semibold">Bridal lace sourcing FAQ</h2>
+      {bridalFaqs.map(([q, a]) => <article className="mt-6" key={q}><h3 className="text-xl font-semibold">{q}</h3><p className="mt-2 leading-7 text-neutral-700">{a}</p></article>)}
+      <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({"@context":"https://schema.org","@type":"FAQPage",mainEntity:bridalFaqs.map(([name,text])=>({"@type":"Question",name,acceptedAnswer:{"@type":"Answer",text}}))})}} />
     </section>
   </>;
 }
