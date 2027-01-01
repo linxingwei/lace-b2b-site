@@ -1,3 +1,4 @@
+import SpringHolidayLace from "@/components/SpringHolidayLace";
 import SourcingReferenceGallery from "@/components/SourcingReferenceGallery";
 import WhatsAppLink from "@/components/WhatsAppLink";
 import ProductSpecifications from "@/components/ProductSpecifications";
@@ -53,6 +54,7 @@ export default function HairBowCollection() {
       <p>A physical sample can be developed before bulk production so you can review the mesh/tulle, embroidery definition, color balance, scalloped edge and finished-bow fit.</p>
       <HairBowCTA placement="hair_bow_princess_reference_section" />
     </section>
+    <SpringHolidayLace />
     <SourcingReferenceGallery id="seasonal-sourcing-references" title="Valentine’s and Easter lace references for bow makers" description="Compare seasonal motif directions with finished bow overlay examples. Send the reference you prefer, with ribbon width, target colors and planned yardage." items={["valentine", "easter", "bows", "satinBows"]} />
     <section id="designs"><h2>Choose your hair bow lace design</h2><p>Use the HB reference code when requesting a sample or a quotation. Select a design to see its development details and dedicated inquiry links.</p><HairBowCards /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "VELORACE LACE hair bow lace design concepts", numberOfItems: hairBowDesigns.length, itemListElement: hairBowDesigns.map((design, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Thing", name: design.name, identifier: design.referenceId, url: absoluteUrl(hairBowUrl(design)) } })) }) }} /></section>
     <section className="bow-guide">
