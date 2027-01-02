@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const {dispatch}=require('../lib/catalog-admin-server.cjs');
+const {dispatch,validate,page,brands}=require('../lib/catalog-admin-server.cjs');
 const originalFetch=global.fetch;
 const keys=['CATALOG_ADMIN_TOKEN','GITHUB_CATALOG_TOKEN','CLAUDE_API_KEY','CLAUDE_MODEL','OPENAI_API_KEY','CATALOG_AI_MODEL','VERCEL_ENV','CATALOG_LOCAL_PREVIEW'];
 const original=Object.fromEntries(keys.map(k=>[k,process.env[k]]));
@@ -81,5 +81,13 @@ let expectedModel='claude-sonnet-5-6';
  const before=outbound;assert.equal((await dispatch({action:'ai',product},auth,'lace')).status,403);
  assert.equal((await dispatch({action:'publish',products:[]},auth,'bra')).status,403);
  assert.equal(outbound,before);
+ const previewProduct={...copy,sku:'TEST-001',category:'Test reference',specs:'',authorized:true,reviewed:true,images:[{data:'data:image/webp;base64,'+Buffer.from('RIFF0000WEBP000000000000').toString('base64'),alt:'Test',englishClean:true}]};
+ for(const brand of ['lace','bra']){
+  const normalized=validate(previewProduct);assert(!page(normalized,brands[brand]).includes('Product specifications</h2>'));
+  assert(page(validate({...previewProduct,specs:'Material: mesh'}),brands[brand]).includes('Material: mesh'));
+  assert.throws(()=>validate({...previewProduct,images:[]}),/图片/);
+  assert.throws(()=>validate({...previewProduct,reviewed:false}),/审核/);
+  assert.throws(()=>validate({...previewProduct,images:previewProduct.images.map(im=>({...im,englishClean:false}))}),/图片必须确认/);
+ }
  console.log('PASS: 7-character rejection; 8-character auth for both brands; wrong password rejection; FableAI-only Claude routing; default/custom model, JSON output/error handling; no source URL sent; production AI and publishing blocked. All provider calls mocked.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{global.fetch=originalFetch;for(const k of keys){if(original[k]===undefined)delete process.env[k];else process.env[k]=original[k]}});
