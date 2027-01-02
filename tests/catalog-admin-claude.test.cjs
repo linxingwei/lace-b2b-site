@@ -51,6 +51,22 @@ let expectedModel='claude-sonnet-5-6';
  assert.equal((await dispatch({action:'status'},'','lace')).data.ai,false);
  assert.equal(outbound,3);
  delete process.env.CLAUDE_MODEL;expectedModel='claude-sonnet-5-6';
+ // The strict parser used to reject these otherwise valid Claude responses.
+ for(const variant of [
+  {...copy,keywords:['custom product supplier','mesh samples']},
+  {product_title:copy.title,meta_description:copy.meta,product_description:copy.description,seo_keywords:['custom product supplier','mesh samples']},
+  {data:{englishTitle:copy.title,seoDescription:copy.meta,englishDescription:copy.description,targetKeywords:['custom product supplier','mesh samples']}},
+  {result:{title:copy.title,meta:copy.meta,description:copy.description,keywords:['custom product supplier','mesh samples']}},
+ ]){
+  fakeResponse=()=>Response.json({content:[{type:'text',text:JSON.stringify(variant)}],stop_reason:'end_turn'});
+  for(const brand of ['lace','bra'])assert.deepEqual(await dispatch({action:'ai',product},auth,brand),{status:200,data:{...copy,keywords:'custom product supplier, mesh samples'}});
+ }
+ for(const keywords of [undefined,[],[' ', ''],[123],{keyword:'not text'}]){
+  fakeResponse=()=>Response.json({content:[{type:'text',text:JSON.stringify({...copy,keywords})}],stop_reason:'end_turn'});
+  r=await dispatch({action:'ai',product},auth,'lace');assert.equal(r.status,502);assert(r.data.error.includes('SEO 关键词'));assert(!r.data.title);
+ }
+ fakeResponse=()=>Response.json({content:[{type:'text',text:JSON.stringify({title:copy.title,description:copy.description})}],stop_reason:'end_turn'});
+ r=await dispatch({action:'ai',product},auth,'bra');assert.equal(r.status,502);assert(r.data.error.includes('Meta 描述'));assert(r.data.error.includes('SEO 关键词'));
  for(const bad of [
   {content:[{type:'text',text:'not JSON'}],stop_reason:'end_turn'},
   {content:[{type:'text',text:JSON.stringify({title:"Only a title"})}],stop_reason:'end_turn'},
