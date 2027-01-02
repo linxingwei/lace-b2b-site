@@ -22,3 +22,7 @@ Semrush search volume integration is not active; input verified keyword results 
 
 ## Before production
 Confirm deployed API and protected admin access; migrate local drafts to per-site authenticated database/object storage, use durable queue for large batches, add update/withdraw/version recovery, integrate each site's native template, product listing, internal links, approved sitemap, canonical, analytics and live deployment gates. Test verified source images and copy on Preview (20 real products each proposed). Never publish source images, descriptions, or undocumented claims without rights/verification. Do not deploy these preview paths to search.
+
+## 店小宝导入及图片审核 (V1.2)
+- Import downloaded ZIP archives with one or more XLSX exports; also accepts the original XLSX directly. Chinese headers, canonical 1688 offer IDs, candidate image URLs and private supplier fields are mapped to local unapproved drafts. No URLs are fetched automatically. Supplier purchase prices/SKU prices remain local and are not sent to Claude or published. Categories are suggestions; confirm them before publishing.
+- Every final image must be individually confirmed free of unauthorized seller marks and Chinese text. Replace with correctly licensed, edited/English assets as needed. Automated logo removal/OCR is not implemented. Both the UI and publish API require image review. Missing detail text or specifications must be supplied/verified, never fabricated.
